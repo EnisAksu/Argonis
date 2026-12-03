@@ -1,3 +1,4 @@
+# CVE-2025-71477
 # Internet Download Manager (IDM) Mark-of-the-Web (MoTW) Bypass Leading to Execution (CVE requested)
 
 ## Vulnerability Overview
