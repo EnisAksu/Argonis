@@ -1,5 +1,8 @@
-# CVE-2025-71477
-# Internet Download Manager (IDM) Mark-of-the-Web (MoTW) Bypass Leading to Execution (CVE requested)
+# Internet Download Manager (IDM) Mark-of-the-Web (MoTW) Bypass Leading to Execution (CVE-2025-71477)
+
+> **CVE-2025-71477** — Assigned and published. Title: *"Tonec Internet Download
+> Manager through 6.42 Build 32 Mark-of-the-Web Bypass."* Affected: **Internet
+> Download Manager <= 6.42 Build 32.**
 
 ## Vulnerability Overview
 A high-severity vulnerability has been identified in **Internet Download Manager (IDM) v6.42 Build 32** for Windows, in which downloaded files **do not retain the Mark-of-the-Web (MoTW)** alternate data stream. This causes Windows to treat such files as trusted, **bypassing SmartScreen protections and other MoTW-dependent defenses**, allowing execution of malicious content without user warnings.
@@ -29,8 +32,9 @@ A file downloaded using IDM will execute **without triggering SmartScreen** or o
 ## **Affected Products**
 
 - **Product**: Internet Download Manager (IDM)
-- **Version(s) Affected**: **v6.42 Build 32** (latest at the time of discovery)
+- **Version(s) Affected**: **through v6.42 Build 32** (latest at the time of discovery); CVE-2025-71477 covers Internet Download Manager **<= 6.42 Build 32**
 - **Patched Version(s)**: _None at the time of discovery_
+- **CVE**: **CVE-2025-71477** — "Tonec Internet Download Manager through 6.42 Build 32 Mark-of-the-Web Bypass"
 
 ## **CVSS (Proposed)**
 
@@ -58,7 +62,8 @@ A file downloaded using IDM will execute **without triggering SmartScreen** or o
 ## Disclosure Timeline
 - **2025-04-20** – Publicly disclosed in this repository by Enis Aksu.
 - **2025** – CVE requested via the former MITRE CVE web form; no status update or CVE ID was received.
-- **2026-11-29** – CVE ID and publication requested from MITRE CNA-LR via the new CVE Request Form.
+- **2026-11-29** – CVE ID and publication requested from MITRE CNA-LR via the new CVE Request Form (CAN-2026-2045943).
+- **2026-12-03** – Assigned and published as **CVE-2025-71477** ("Tonec Internet Download Manager through 6.42 Build 32 Mark-of-the-Web Bypass").
 
 ## **References**
 

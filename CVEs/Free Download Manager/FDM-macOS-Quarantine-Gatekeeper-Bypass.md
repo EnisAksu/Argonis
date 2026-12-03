@@ -1,13 +1,14 @@
-# Free Download Manager for macOS — Quarantine (Gatekeeper) Bypass
+# Free Download Manager for macOS — Quarantine (Gatekeeper) Bypass (CVE-2026-144215)
 
-> **Status:** Draft write-up for responsible disclosure / CVE request. On
+> **CVE-2026-144215** — Assigned and published. Title: *"Free Download Manager
+> for macOS before 6.27.0.6265 Gatekeeper Bypass via Missing Quarantine
+> Attribute."* Affected: **Free Download Manager < 6.27.0.6265**. On
 > **2025-04-21** the vendor (FreeDownloadManager.org) confirmed in writing:
 > *"MoTW installation for downloaded files will be added in the next version of
 > FDM for Windows and macOS."* Because the fix was being **added** for macOS,
 > the macOS application was affected at that time. The fix shipped in
 > **6.27.0.6265**, whose changelog adds internet-source marking for Windows and
-> macOS. Recommended before filing: also capture your own macOS reproduction
-> (`xattr -p com.apple.quarantine`) on an affected build for the record.
+> macOS. This is the macOS counterpart of the Windows issue **CVE-2026-142777**.
 
 ## Vulnerability Overview
 Free Download Manager (FDM) for **macOS** does not apply the
@@ -80,8 +81,9 @@ attribute.
 - **Patched Version(s):** **6.27.0.6265** (released 2025-05-06/07). Its changelog
   adds *"marking downloaded files as files downloaded from the Internet (Windows
   and macOS only)"* — i.e., propagation of the quarantine / Mark-of-the-Web flag.
-- **Note:** Confirm the exact macOS build you tested against your 2025-04-21
-  vendor correspondence before filing the CVE request.
+- **CVE:** **CVE-2026-144215** — "Free Download Manager for macOS before
+  6.27.0.6265 Gatekeeper Bypass via Missing Quarantine Attribute"
+  (affected: Free Download Manager < 6.27.0.6265).
 
 ## CVSS (Proposed)
 > Provisional — finalize once the affected version and exact attack preconditions
@@ -111,6 +113,9 @@ attribute.
   this quarantine/MotW propagation gap.
 - **2026-12-03** – Windows issue assigned **CVE-2026-142777** by VulnCheck (CNA);
   macOS variant tracked separately for its own CVE request.
+- **2026-12-03** – macOS issue assigned and published as **CVE-2026-144215**
+  ("Free Download Manager for macOS before 6.27.0.6265 Gatekeeper Bypass via
+  Missing Quarantine Attribute").
 
 ## Discoverer
 **Enis Aksu** — [GitHub](https://github.com/EnisAksu) · [LinkedIn](https://www.linkedin.com/in/EnisAksu)
