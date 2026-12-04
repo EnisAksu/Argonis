@@ -1,12 +1,12 @@
-# Maxthon Browser — Mark-of-the-Web (MotW) Bypass
+# Maxthon Browser — Mark-of-the-Web (MotW) Bypass (CVE-2026-145177)
 
-> **Status:** Draft write-up for responsible disclosure / CVE request. Per CNA
-> guidance, contact Maxthon's security team first (through their published
-> security contact / vulnerability-report channel) and give them a reasonable
-> window before requesting a CVE, so the vendor hears about it from you rather
-> than from a published record. Before filing, retest the current Maxthon
-> release and record whether it still reproduces, and fill in the two concrete
-> download samples in the Reproduction section.
+> **CVE-2026-145177** — Assigned and published by **VulnCheck (CNA)**. Title:
+> *"Maxthon Browser through 7.5.3.4600 Mark-of-the-Web Bypass via Download
+> Manager."* Affected: **Maxthon Browser <= 7.5.3.4600**.
+>
+> Note: fill in the two concrete download samples in the Reproduction section,
+> and (per CNA guidance) contact Maxthon's security team so the vendor hears
+> about the issue directly.
 
 ## Vulnerability Overview
 **Maxthon Browser 7.5.3.4600** (x64, Windows) does not write a Mark-of-the-Web
@@ -73,8 +73,10 @@ Get-Item -LiteralPath "<downloaded file>" -Stream Zone.Identifier
 - **Product:** Maxthon Browser (x64, Windows)
 - **Vendor:** Maxthon International Limited
 - **Version tested:** **7.5.3.4600**
+- **Version(s) affected:** Maxthon Browser **through 7.5.3.4600** (CVE-2026-145177 covers `<= 7.5.3.4600`).
 - **Fixed version:** none confirmed at the time of writing — retest the current
-  release and note whether it still reproduces before filing.
+  release and note whether it still reproduces.
+- **CVE:** **CVE-2026-145177** — "Maxthon Browser through 7.5.3.4600 Mark-of-the-Web Bypass via Download Manager" (VulnCheck CNA).
 
 ## CVSS (Proposed)
 > Provisional — finalize once the exact attack preconditions are confirmed.
@@ -92,15 +94,18 @@ Get-Item -LiteralPath "<downloaded file>" -Stream Zone.Identifier
 
 ## Disclosure Timeline
 - **2026-12-04** – Finding documented in this repository by Enis Aksu (tested on
-  Maxthon 7.5.3.4600, x64, Windows).
+  Maxthon 7.5.3.4600, x64, Windows); GitHub Security Advisory
+  GHSA-xjw2-27g4-w3x3 published.
+- **2026-12-04** – Assigned and published as **CVE-2026-145177** by VulnCheck
+  (CNA) ("Maxthon Browser through 7.5.3.4600 Mark-of-the-Web Bypass via Download
+  Manager"; affected <= 7.5.3.4600).
 - *Pending* – Vendor (Maxthon) notified via their security contact.
-- *Pending* – CVE requested after vendor contact / disclosure window.
 
 ## Discoverer
 **Enis Aksu** — [GitHub](https://github.com/EnisAksu) · [LinkedIn](https://www.linkedin.com/in/EnisAksu)
 
 ## References
-- GitHub Security Advisory (draft): [GHSA-xjw2-27g4-w3x3](https://github.com/EnisAksu/Argonis/security/advisories/GHSA-xjw2-27g4-w3x3)
+- GitHub Security Advisory: [GHSA-xjw2-27g4-w3x3](https://github.com/EnisAksu/Argonis/security/advisories/GHSA-xjw2-27g4-w3x3) (CVE-2026-145177)
 - [Maxthon Browser](https://www.maxthon.com/)
 - [Mark-of-the-Web / SmartScreen — Microsoft Docs](https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/)
 - [IAttachmentExecute interface — Microsoft Docs](https://learn.microsoft.com/en-us/windows/win32/api/shobjidl_core/nn-shobjidl_core-iattachmentexecute)
