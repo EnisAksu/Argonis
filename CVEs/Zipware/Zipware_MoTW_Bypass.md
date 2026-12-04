@@ -1,5 +1,7 @@
-# Zipware Mark-of-the-Web (MoTW) Bypass Vulnerability (CVE requested)
+# Zipware Mark-of-the-Web (MoTW) Bypass Vulnerability (CVE-2025-71478)
 
+> **CVE-2025-71478** — Assigned and published by **VulnCheck (CNA)**. Title: *"Zipware through 1.6 Mark-of-the-Web Bypass via Archive Extraction."* Affected: **Zipware <= 1.6**.
+>
 > GitHub Security Advisory: [GHSA-c7xm-86xw-ch6f](https://github.com/EnisAksu/Argonis/security/advisories/GHSA-c7xm-86xw-ch6f)
 
 ## Vulnerability Overview
@@ -30,6 +32,7 @@ CWEs:
 ## Affected Products
 - **Zipware** versions up to and including **1.6** (Windows)
 - No fixed version available at the time of disclosure.
+- **CVE:** **CVE-2025-71478** — "Zipware through 1.6 Mark-of-the-Web Bypass via Archive Extraction" (VulnCheck CNA).
 
 ## Impact
 - **Bypasses SmartScreen warnings**
@@ -48,7 +51,9 @@ CWEs:
 
 ## Disclosure Timeline
 - **2025-10-18** – Publicly disclosed as GitHub Security Advisory GHSA-c7xm-86xw-ch6f by Enis Aksu.
-- **2026-11-29** – CVE ID and publication requested from MITRE CNA-LR.
+- **2026-11-29** – CVE ID and publication requested from MITRE CNA-LR (CAN-2026-2045947).
+- **2026-12-03** – MITRE CNA-LR request CAN-2026-2045947 withdrawn (consolidating under VulnCheck).
+- **2026-12-04** – Assigned and published as **CVE-2025-71478** by VulnCheck (CNA) ("Zipware through 1.6 Mark-of-the-Web Bypass via Archive Extraction").
 
 ## References
 - [GHSA-c7xm-86xw-ch6f](https://github.com/EnisAksu/Argonis/security/advisories/GHSA-c7xm-86xw-ch6f)
