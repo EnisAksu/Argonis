@@ -34,7 +34,9 @@ Argonis is committed to democratizing cybersecurity by developing free, open-sou
 
 Vulnerability research and responsible disclosures by Enis Aksu are tracked in the [`CVEs/`](CVEs/) directory.
 
-🏆 **[Hall of Fame](HALL_OF_FAME.md)** — published CVEs credited to the finder.
+🏆 **[Cybereinforce CVE Hall of Fame](CYBEREINFORCE_HALL_OF_FAME.md)** — a community leaderboard of every security researcher with a published CVE, updated daily. [See the live board »](https://cybereinforce.com/community/cve-hall-of-fame)
+
+🏅 **[Enis Aksu — CVE profile](HALL_OF_FAME.md)** — published CVEs credited to the finder.
 
 ## Design Principles
 
