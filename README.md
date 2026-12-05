@@ -30,6 +30,12 @@ Argonis is committed to democratizing cybersecurity by developing free, open-sou
 - **DORAgonis**: DORAgonis is a bilingual (German/English) Excel-based DORA compliance tracker.
 - **HashCalculator**: Argonis Hash Calculator is a lightweight offline desktop utility for calculating cryptographic file hashes via drag-and-drop.
 
+## Security Research
+
+Vulnerability research and responsible disclosures by Enis Aksu are tracked in the [`CVEs/`](CVEs/) directory.
+
+🏆 **[Hall of Fame](HALL_OF_FAME.md)** — published CVEs credited to the finder.
+
 ## Design Principles
 
 Argonis tooling follows several core engineering principles:
