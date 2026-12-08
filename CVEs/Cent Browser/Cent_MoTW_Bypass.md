@@ -1,9 +1,10 @@
-# Cent Browser — Mark-of-the-Web (MotW) Bypass
+# CVE-2026-147587 — Cent Browser Mark-of-the-Web (MotW) Bypass via Download Manager
 
-> **Status:** Write-up for responsible disclosure / CVE request. Optionally fill
-> in the two concrete download samples in the Reproduction section and record the
-> vendor-contact dates/response before (or alongside) requesting a CVE. The
-> vanilla-Chromium side-by-side control has been confirmed (see below).
+> **Status:** Published. Assigned **CVE-2026-147587** by the VulnCheck CNA.
+> Fixed by the vendor in **Cent Browser 5.3.1184.69** (2026-12-07). Tracked as
+> GitHub Security Advisory **GHSA-p38g-9cq6-9xqg**. The vanilla-Chromium
+> side-by-side control has been confirmed (see below). Optionally fill in the two
+> concrete download samples in the Reproduction section.
 
 ## Vulnerability Overview
 **Cent Browser 5.3.1184.68 (64-bit, Chromium 150.0.7871.250)** does not write a
@@ -66,12 +67,11 @@ Get-Item -LiteralPath "<downloaded file>" -Stream Zone.Identifier
 - **Product:** Cent Browser (64-bit, Windows)
 - **Vendor/Project:** Cent Studio (Cent Browser)
 - **Version tested:** **5.3.1184.68 (64-bit)**, Chromium **150.0.7871.250**
-- **Fixed version:** none confirmed.
+- **Affected versions:** **< 5.3.1184.69**
+- **Fixed version:** **5.3.1184.69** (released 2026-12-07)
 
-## CVSS (Proposed)
-> Provisional — finalize once the exact attack preconditions are confirmed.
-
-- **Base Score (proposed):** **8.1 (High)**
+## CVSS
+- **Base Score:** **8.1 (High)**
 - **Vector String:** `CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:N`
 - **Attack Vector:** Network (file download)
 - **Privileges Required:** None
@@ -83,19 +83,23 @@ Get-Item -LiteralPath "<downloaded file>" -Stream Zone.Identifier
   to downloaded files, defeating SmartScreen and the Open-File warning).
 
 ## Vendor Contact
-- Reported to **Cent Studio** (Cent Browser) via their official support channel
-  on **[date]**. **[Response / status once received.]**
+- Reported to **Cent Studio** (Cent Browser) via their official support channel.
+- Vendor fixed the issue in **Cent Browser 5.3.1184.69** (2026-12-07).
 
 ## Disclosure Timeline
 - **2026-12-05** – Finding documented in this repository by Enis Aksu (tested on
   Cent Browser 5.3.1184.68, 64-bit, Chromium 150.0.7871.250, Windows), with a
-  confirmed vanilla-Chromium side-by-side control.
-- *Pending* – Vendor (Cent Studio) notified; awaiting response.
+  confirmed vanilla-Chromium side-by-side control. GitHub Security Advisory
+  GHSA-p38g-9cq6-9xqg published.
+- **2026-12-07** – Vendor (Cent Studio) releases the fix in Cent Browser
+  5.3.1184.69.
+- **2026-12-08** – **CVE-2026-147587** assigned and published by the VulnCheck CNA.
 
 ## Discoverer
 **Enis Aksu** — [GitHub](https://github.com/EnisAksu) · [LinkedIn](https://www.linkedin.com/in/EnisAksu/)
 
 ## References
+- [CVE-2026-147587](https://nvd.nist.gov/vuln/detail/CVE-2026-147587) (assigned by the VulnCheck CNA)
 - GitHub Security Advisory: [GHSA-p38g-9cq6-9xqg](https://github.com/EnisAksu/Argonis/security/advisories/GHSA-p38g-9cq6-9xqg)
 - [Cent Browser](https://www.centbrowser.com/)
 - [CVE-2025-12905 — Chromium Downloads Mark-of-the-Web bypass (fixed in 140.0.7339.80)](https://nvd.nist.gov/vuln/detail/CVE-2025-12905)
