@@ -1,4 +1,4 @@
-# CVEs — Enis Aksu
+# CVEs — Enis Aksu by ([Cybereinforce](https://Cybereinforce.com/)
 
 Vulnerability research by **Enis Aksu** ([GitHub](https://github.com/EnisAksu) · [LinkedIn](https://www.linkedin.com/in/EnisAksu/)), with full write-ups in this directory. Most findings are **Mark-of-the-Web (MotW) / Gatekeeper bypasses** — tools that fail to propagate the Internet zone tag to files they write, defeating SmartScreen and the Windows "Open File — Security Warning" (and Gatekeeper on macOS).
 
