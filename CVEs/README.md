@@ -24,10 +24,11 @@ CVE counts and rankings are also tracked on the [Cybereinforce CVE Hall of Fame]
 
 ---
 
-## Pending — CVE requested / awaiting assignment (7)
+## Pending — CVE requested / awaiting assignment (8)
 
 | Product | Status | Write-up |
 |---|---|---|
+| ZipGenius | GHSA filed ([GHSA-jh2j-2hfh-3c56](https://github.com/EnisAksu/Argonis/security/advisories/GHSA-jh2j-2hfh-3c56)); CVE request pending | [write-up](ZipGenius/ZipGenius_MoTW_Bypass.md) |
 | Thorium Browser | GHSA filed; CVE request pending | [write-up](Thorium/Thorium_MoTW_Bypass.md) |
 | WinRAR (WIM extraction) | CVE requested | [write-up](Winrar/CVE-WinRAR-MoTW-WIM.md) |
 | WinRAR (TAR extraction) | CVE requested | [write-up](Winrar/CVE-WinRAR-MoTW-TAR.md) |
