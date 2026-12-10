@@ -6,10 +6,11 @@ CVE counts and rankings are also tracked on the [Cybereinforce CVE Hall of Fame]
 
 ---
 
-## Published — CVE assigned (11)
+## Published — CVE assigned (12)
 
 | Product | CVE ID | Class | Write-up |
 |---|---|---|---|
+| ZipGenius X Console | [CVE-2026-149214](https://nvd.nist.gov/vuln/detail/CVE-2026-149214) | MotW bypass (archive extraction) | [write-up](ZipGenius%20X%20Console/ZipGenius_X_Console_MoTW_Bypass.md) |
 | Cent Browser | [CVE-2026-147587](https://nvd.nist.gov/vuln/detail/CVE-2026-147587) | MotW bypass (download manager) | [write-up](Cent%20Browser/Cent_MoTW_Bypass.md) |
 | Maxthon Browser | [CVE-2026-145177](https://nvd.nist.gov/vuln/detail/CVE-2026-145177) | MotW bypass | [write-up](Maxthon/Maxthon_MoTW_Bypass.md) |
 | Free Download Manager (macOS) | [CVE-2026-144215](https://nvd.nist.gov/vuln/detail/CVE-2026-144215) | Quarantine / Gatekeeper bypass | [write-up](Free%20Download%20Manager/FDM-macOS-Quarantine-Gatekeeper-Bypass.md) |
@@ -24,11 +25,10 @@ CVE counts and rankings are also tracked on the [Cybereinforce CVE Hall of Fame]
 
 ---
 
-## Pending — CVE requested / awaiting assignment (9)
+## Pending — CVE requested / awaiting assignment (8)
 
 | Product | Status | Write-up |
 |---|---|---|
-| ZipGenius X Console | GHSA filed ([GHSA-rwg2-ffq3-x3wx](https://github.com/EnisAksu/Argonis/security/advisories/GHSA-rwg2-ffq3-x3wx)); CVE request pending | [write-up](ZipGenius%20X%20Console/ZipGenius_X_Console_MoTW_Bypass.md) |
 | ZipGenius | GHSA filed ([GHSA-jh2j-2hfh-3c56](https://github.com/EnisAksu/Argonis/security/advisories/GHSA-jh2j-2hfh-3c56)); CVE request pending | [write-up](ZipGenius/ZipGenius_MoTW_Bypass.md) |
 | Thorium Browser | GHSA filed; CVE request pending | [write-up](Thorium/Thorium_MoTW_Bypass.md) |
 | WinRAR (WIM extraction) | CVE requested | [write-up](Winrar/CVE-WinRAR-MoTW-WIM.md) |

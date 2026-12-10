@@ -1,4 +1,4 @@
-# ZipGenius X Console Mark-of-the-Web (MoTW) Bypass Vulnerability (CVE requested)
+# ZipGenius X Console Mark-of-the-Web (MoTW) Bypass Vulnerability (CVE-2026-149214)
 
 > GitHub Security Advisory: [GHSA-rwg2-ffq3-x3wx](https://github.com/EnisAksu/Argonis/security/advisories/GHSA-rwg2-ffq3-x3wx)
 
@@ -76,10 +76,13 @@ When extracting an archive that carries a `Zone.Identifier` stream, write a `Zon
 [GitHub](https://github.com/EnisAksu) | [LinkedIn](https://www.linkedin.com/in/EnisAksu/)
 
 ## Disclosure Timeline
-- **2026-12-09** – Finding verified (ZipGenius X Console 10.0.2.201, win-x64) and publicly disclosed in this repository and as GitHub Security Advisory [GHSA-rwg2-ffq3-x3wx](https://github.com/EnisAksu/Argonis/security/advisories/GHSA-rwg2-ffq3-x3wx) by Enis Aksu.
+- **2026-12-09** – Finding verified (ZipGenius X Console 10.0.2.201, win-x64) and publicly disclosed in this repository and as GitHub Security Advisory [GHSA-rwg2-ffq3-x3wx](https://github.com/EnisAksu/Argonis/security/advisories/GHSA-rwg2-ffq3-x3wx) by Enis Aksu. Vendor issue filed with the exact code path: [zipgenius/zgx_console#4](https://github.com/zipgenius/zgx_console/issues/4).
+- **2026-12-10** – **CVE-2026-149214** assigned and published by the VulnCheck CNA ("ZipGenius X Console through 10.0.2.201 Mark-of-the-Web Bypass via Archive Extraction"; affected <= 10.0.2.201).
 
 ## References
+- [CVE-2026-149214](https://www.cve.org/CVERecord?id=CVE-2026-149214) (assigned by the VulnCheck CNA)
 - GitHub Security Advisory: [GHSA-rwg2-ffq3-x3wx](https://github.com/EnisAksu/Argonis/security/advisories/GHSA-rwg2-ffq3-x3wx)
+- Vendor issue (code path + fix): [zipgenius/zgx_console#4](https://github.com/zipgenius/zgx_console/issues/4)
 - [ZipGenius X Console source](https://github.com/zipgenius/zgx_console)
 - [ZipGenius](https://www.zipgenius.it/)
 - Related (desktop app): [GHSA-jh2j-2hfh-3c56](https://github.com/EnisAksu/Argonis/security/advisories/GHSA-jh2j-2hfh-3c56)
