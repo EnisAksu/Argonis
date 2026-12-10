@@ -29,7 +29,7 @@ CVE counts and rankings are also tracked on the [Cybereinforce CVE Hall of Fame]
 | Product | Status | Write-up |
 |---|---|---|
 | PowerArchiver | Found and first disclosed by Enis Aksu ([GHSA-47hw-rv92-hv2q](https://github.com/EnisAksu/Argonis/security/advisories/GHSA-47hw-rv92-hv2q)), but **CVE-2025-50329** was published by MITRE crediting a third party, with no credit or GitHub link to Enis — **awaiting credit correction** before it can be claimed | [write-up](PowerArchiver/PowerArchiever%20Mark-of-the-Web%20Bypass%20Vulnerability.md) |
-| ZipGenius | GHSA filed ([GHSA-jh2j-2hfh-3c56](https://github.com/EnisAksu/Argonis/security/advisories/GHSA-jh2j-2hfh-3c56)); CVE request pending | [write-up](ZipGenius/ZipGenius_MoTW_Bypass.md) |
+| ZipGenius (desktop app) | GHSA filed ([GHSA-jh2j-2hfh-3c56](https://github.com/EnisAksu/Argonis/security/advisories/GHSA-jh2j-2hfh-3c56)); submitted to VulnCheck CNA, CVE assignment pending | [write-up](ZipGenius/ZipGenius_MoTW_Bypass.md) |
 | Thorium Browser | GHSA filed; CVE request pending | [write-up](Thorium/Thorium_MoTW_Bypass.md) |
 | WinRAR (WIM extraction) | CVE requested | [write-up](Winrar/CVE-WinRAR-MoTW-WIM.md) |
 | WinRAR (TAR extraction) | CVE requested | [write-up](Winrar/CVE-WinRAR-MoTW-TAR.md) |
