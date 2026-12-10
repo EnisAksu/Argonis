@@ -6,7 +6,7 @@ CVE counts and rankings are also tracked on the [Cybereinforce CVE Hall of Fame]
 
 ---
 
-## Published — CVE assigned (12)
+## Published — CVE assigned (11)
 
 | Product | CVE ID | Class | Write-up |
 |---|---|---|---|
@@ -17,7 +17,6 @@ CVE counts and rankings are also tracked on the [Cybereinforce CVE Hall of Fame]
 | Free Download Manager (Windows) | [CVE-2026-142777](https://nvd.nist.gov/vuln/detail/CVE-2026-142777) | MotW bypass | [write-up](Free%20Download%20Manager/CVE-2026-142777%20-%20Free%20Download%20Manager.md) |
 | Zipware | [CVE-2025-71478](https://nvd.nist.gov/vuln/detail/CVE-2025-71478) | MotW bypass | [write-up](Zipware/Zipware_MoTW_Bypass.md) |
 | Internet Download Manager | [CVE-2025-71477](https://nvd.nist.gov/vuln/detail/CVE-2025-71477) | MotW bypass | [write-up](Internet%20Download%20Manager/Internet%20Download%20Manager%20(IDM).md) |
-| PowerArchiver | [CVE-2025-50329](https://nvd.nist.gov/vuln/detail/CVE-2025-50329) | MotW bypass | [write-up](PowerArchiver/PowerArchiever%20Mark-of-the-Web%20Bypass%20Vulnerability.md) |
 | IZArc | [CVE-2025-46652](https://nvd.nist.gov/vuln/detail/CVE-2025-46652) | MotW bypass | [write-up](IZArc/IZArc%20Mark-of-the-Web%20Bypass%20Vulnerability.md) |
 | Express ZIP | [CVE-2025-44089](https://nvd.nist.gov/vuln/detail/CVE-2025-44089) | MotW bypass | [write-up](Express%20ZIP/Express_ZIP_MoTW_Bypass.md) |
 | Bandizip | [CVE-2025-33027](https://nvd.nist.gov/vuln/detail/CVE-2025-33027) | MotW bypass | [write-up](Bandizip/CVE-2025-33027.md) |
@@ -25,10 +24,11 @@ CVE counts and rankings are also tracked on the [Cybereinforce CVE Hall of Fame]
 
 ---
 
-## Pending — CVE requested / awaiting assignment (8)
+## Pending — CVE requested / awaiting assignment (9)
 
 | Product | Status | Write-up |
 |---|---|---|
+| PowerArchiver | Found and first disclosed by Enis Aksu ([GHSA-47hw-rv92-hv2q](https://github.com/EnisAksu/Argonis/security/advisories/GHSA-47hw-rv92-hv2q)), but **CVE-2025-50329** was published by MITRE crediting a third party, with no credit or GitHub link to Enis — **awaiting credit correction** before it can be claimed | [write-up](PowerArchiver/PowerArchiever%20Mark-of-the-Web%20Bypass%20Vulnerability.md) |
 | ZipGenius | GHSA filed ([GHSA-jh2j-2hfh-3c56](https://github.com/EnisAksu/Argonis/security/advisories/GHSA-jh2j-2hfh-3c56)); CVE request pending | [write-up](ZipGenius/ZipGenius_MoTW_Bypass.md) |
 | Thorium Browser | GHSA filed; CVE request pending | [write-up](Thorium/Thorium_MoTW_Bypass.md) |
 | WinRAR (WIM extraction) | CVE requested | [write-up](Winrar/CVE-WinRAR-MoTW-WIM.md) |
