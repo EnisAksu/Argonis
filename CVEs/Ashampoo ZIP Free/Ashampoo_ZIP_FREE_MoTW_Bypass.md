@@ -1,4 +1,6 @@
-# Ashampoo ZIP FREE Mark-of-the-Web (MoTW) Bypass Vulnerability (CVE requested)
+# Ashampoo ZIP FREE Mark-of-the-Web (MoTW) Bypass Vulnerability (CVE-2025-71503)
+
+> CVE: [CVE-2025-71503](https://www.cve.org/CVERecord?id=CVE-2025-71503) · GitHub Security Advisory: [GHSA-3j48-9wg5-q584](https://github.com/EnisAksu/Argonis/security/advisories/GHSA-3j48-9wg5-q584) · VulnCheck advisory: [Ashampoo ZIP FREE 1.0.7 Mark-of-the-Web Bypass](https://www.vulncheck.com/advisories/ashampoo-zip-free-1.0.7-mark-of-the-web-bypass) · **Fixed** in the ZIP FREE installer released 2026-12-15 (version number unchanged at 1.0.7)
 
 ## Vulnerability Overview
 A **Mark-of-the-Web (MoTW) Bypass Vulnerability** exists in **Ashampoo ZIP FREE** (tested on version **1.0.7**), which allows attackers to bypass Windows security warnings by removing the MoTW from extracted files. This flaw makes extracted files appear trusted, enabling potential execution of malicious scripts without triggering security dialogs.
@@ -14,7 +16,9 @@ When a malicious ZIP archive is downloaded from the internet and extracted with 
 5. Extracted files **no longer carry MoTW** and can be executed without warnings.
 
 ## CVSS Score
-**CVSS v3.1 Base Score**: **7.8 – High** (`CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H`)  
+**CNA scores (VulnCheck, CVE record):** CVSS v4.0 **4.8 – Medium** (`CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N`); CVSS v3.1 **3.3 – Low** (`CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:L/A:N`)
+
+**Researcher's original assessment — CVSS v3.1 Base Score**: **7.8 – High** (`CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H`)  
 - **Attack Vector**: Local  
 - **Attack Complexity**: Low  
 - **Privileges Required**: None  
@@ -26,7 +30,8 @@ CWEs:
 - CWE-693 – Protection Mechanism Failure  
 
 ## Affected Products
-- **Ashampoo ZIP FREE** v1.0.7 (Windows)
+- **Ashampoo ZIP FREE** <= 1.0.7, builds released before 2026-12-15 (Windows)
+- **Fixed:** the ZIP FREE installer released 2026-12-15 (still labelled 1.0.7 — check the installer date, not the version number)
 
 ## Impact
 - **Bypasses SmartScreen warnings**
@@ -46,8 +51,15 @@ CWEs:
 ## Disclosure Timeline
 - **2025-07-27** – Publicly disclosed in this repository by Enis Aksu.
 - **2025** – CVE requested via the former MITRE CVE web form (CVE Request 1901044); no CVE ID was assigned.
-- **2026-11-29** – CVE ID and publication requested from MITRE CNA-LR via the new CVE Request Form.
+- **2025-10-17** – Published as GitHub Security Advisory [GHSA-3j48-9wg5-q584](https://github.com/EnisAksu/Argonis/security/advisories/GHSA-3j48-9wg5-q584).
+- **2026-11-29** – CVE ID and publication requested from MITRE CNA-LR via the new CVE Request Form (CAN-2026-2045940).
+- **2026-12-03** – The VulnCheck CNA took the finding into its coordinated-disclosure process and contacted Ashampoo; the MITRE CNA-LR request was withdrawn so the issue would not receive two IDs.
+- **2026-12-15** – Ashampoo shipped the fix in a new ZIP FREE installer, without changing the 1.0.7 version number (confirmed by Ashampoo to VulnCheck).
+- **2026-12-17** – **CVE-2025-71503** assigned and published by the VulnCheck CNA ("Ashampoo ZIP FREE 1.0.7 Mark-of-the-Web Bypass"; affected <= 1.0.7, builds released before 2026-12-15), crediting Enis Aksu as finder.
 
 ## References
-- [Ashampoo ZIP FREE](https://www.ashampoo.com/)
+- [CVE-2025-71503](https://www.cve.org/CVERecord?id=CVE-2025-71503) (assigned by the VulnCheck CNA)
+- GitHub Security Advisory: [GHSA-3j48-9wg5-q584](https://github.com/EnisAksu/Argonis/security/advisories/GHSA-3j48-9wg5-q584)
+- [VulnCheck advisory: Ashampoo ZIP FREE 1.0.7 Mark-of-the-Web Bypass](https://www.vulncheck.com/advisories/ashampoo-zip-free-1.0.7-mark-of-the-web-bypass)
+- [Ashampoo ZIP FREE](https://www.ashampoo.com/en-us/zip-free)
 - [Mark-of-the-Web / SmartScreen – Microsoft Docs](https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/)
