@@ -6,10 +6,11 @@ CVE counts and rankings are also tracked on the [Cybereinforce CVE Hall of Fame]
 
 ---
 
-## Published — CVE assigned (11)
+## Published — CVE assigned (12)
 
 | Product | CVE ID | Class | Write-up |
 |---|---|---|---|
+| ZipGenius X (desktop app) | [CVE-2026-159186](https://nvd.nist.gov/vuln/detail/CVE-2026-159186) | MotW bypass (archive extraction) | [write-up](ZipGenius/ZipGenius_MoTW_Bypass.md) |
 | Ashampoo ZIP FREE | [CVE-2025-71503](https://nvd.nist.gov/vuln/detail/CVE-2025-71503) | MotW bypass (archive extraction); fixed in 2026-12-15 installer | [write-up](Ashampoo%20ZIP%20Free/Ashampoo_ZIP_FREE_MoTW_Bypass.md) |
 | ZipGenius X Console | [CVE-2026-149214](https://nvd.nist.gov/vuln/detail/CVE-2026-149214) | MotW bypass (archive extraction) | [write-up](ZipGenius%20X%20Console/ZipGenius_X_Console_MoTW_Bypass.md) |
 | Cent Browser | [CVE-2026-147587](https://nvd.nist.gov/vuln/detail/CVE-2026-147587) | MotW bypass (download manager) | [write-up](Cent%20Browser/Cent_MoTW_Bypass.md) |
@@ -24,13 +25,12 @@ CVE counts and rankings are also tracked on the [Cybereinforce CVE Hall of Fame]
 
 ---
 
-## Pending — CVE requested / awaiting assignment (8)
+## Pending — CVE requested / awaiting assignment (7)
 
 | Product | Status | Write-up |
 |---|---|---|
 | PowerArchiver | Found and first disclosed by Enis Aksu ([GHSA-47hw-rv92-hv2q](https://github.com/EnisAksu/Argonis/security/advisories/GHSA-47hw-rv92-hv2q)), but **CVE-2025-50329** was published by MITRE crediting a third party, with no credit or GitHub link to Enis — **awaiting credit correction** before it can be claimed | [write-up](PowerArchiver/PowerArchiever%20Mark-of-the-Web%20Bypass%20Vulnerability.md) |
 | Express ZIP | Independently found and disclosed by Enis Aksu ([GHSA-g89p-v636-q8r5](https://github.com/EnisAksu/Argonis/security/advisories/GHSA-g89p-v636-q8r5)), but **[CVE-2025-44089](https://nvd.nist.gov/vuln/detail/CVE-2025-44089)** is credited to another reporter, not Enis — **awaiting credit correction** before it can be claimed | [write-up](Express%20ZIP/Express_ZIP_MoTW_Bypass.md) |
-| ZipGenius (desktop app) | GHSA filed ([GHSA-jh2j-2hfh-3c56](https://github.com/EnisAksu/Argonis/security/advisories/GHSA-jh2j-2hfh-3c56)); submitted to VulnCheck CNA, CVE assignment pending | [write-up](ZipGenius/ZipGenius_MoTW_Bypass.md) |
 | WinRAR (WIM extraction) | CVE requested | [write-up](Winrar/CVE-WinRAR-MoTW-WIM.md) |
 | WinRAR (TAR extraction) | CVE requested | [write-up](Winrar/CVE-WinRAR-MoTW-TAR.md) |
 | Telegram Desktop | CVE requested | [write-up](Telegram/Telegram%20Mark-of-the-Web%20Bypass%20Vulnerability.md) |
