@@ -1,6 +1,6 @@
 # arc (mholt/archiver) Mark-of-the-Web (MoTW) Bypass Vulnerability
 
-> Vendor notified: **2026-12-27** (Matt Holt, via the email address in the repository's SECURITY.md; the repository itself has been archived since 2024-11-19) · CVE: pending · Published: **2027-01-01**
+> Vendor notified: **2026-12-27** (Matt Holt, via the email address in the repository's SECURITY.md; the repository itself has been archived since 2024-11-19) · CVE: [CVE-2026-163778](https://www.cve.org/CVERecord?id=CVE-2026-163778) · [GitHub advisory](https://github.com/EnisAksu/Argonis/security/advisories/GHSA-j3v3-q984-jqj9) · Published: **2027-01-01**
 
 ## Vulnerability Overview
 A **Mark-of-the-Web (MoTW) Bypass Vulnerability** exists in **arc**, the command-line archiver from the `mholt/archiver` project (tested on version **3.5.0**, the last released binary, Windows 11 x64). When extracting an archive that was downloaded from the Internet, arc does not propagate the Mark-of-the-Web (`Zone.Identifier` alternate data stream, `ZoneId=3`) from the source archive to the files it writes. Extracted files therefore appear to be local, trusted files, and malicious scripts or executables can run without triggering Windows security dialogs.
@@ -44,7 +44,7 @@ CWEs: CWE-693 (Protection Mechanism Failure), CWE-668 (Exposure of Resource to W
 - **Vendor / Author:** Matt Holt (mholt) — open source
 - **Website:** https://github.com/mholt/archiver
 - **Version tested:** **3.5.0** (last released binary; 3.5.1 is source-only)
-- **Affected versions:** **<= 3.5.0** (3.5.1 is a source-only release and was not tested)
+- **Affected versions:** `<= 3.5.1` (VulnCheck) (3.5.1 is a source-only release and was not tested)
 - **Fixed version:** none expected — the project is **archived/deprecated** (succeeded by the `mholt/archives` library, which does not ship the `arc` CLI)
 
 ## Impact

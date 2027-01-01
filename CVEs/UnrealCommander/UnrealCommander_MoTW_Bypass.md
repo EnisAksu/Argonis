@@ -1,6 +1,6 @@
 # Unreal Commander Mark-of-the-Web (MoTW) Bypass Vulnerability
 
-> CVE: pending · **Fixed in 4.21 beta 22 (build 1761)** (2026-12-29) · Vendor notified: **2026-12-17** (Max Diesel) · Published: **2027-01-01**
+> CVE: [CVE-2026-163790](https://www.cve.org/CVERecord?id=CVE-2026-163790) · [GitHub advisory](https://github.com/EnisAksu/Argonis/security/advisories/GHSA-5v5p-2pr3-52v4) · **Fixed in 4.21 beta 22 (build 1761)** (2026-12-29) · Vendor notified: **2026-12-17** (Max Diesel) · Published: **2027-01-01**
 
 ## Vulnerability Overview
 A **Mark-of-the-Web (MoTW) Bypass Vulnerability** exists in **Unreal Commander** (a free dual-pane file manager with built-in archive handling, by Max Diesel; tested on versions **3.5.7.1497** and **4.2.1.1705** (4.21 beta 21), Windows 11 x64). When extracting an archive that was downloaded from the Internet, Unreal Commander does not propagate the Mark-of-the-Web (`Zone.Identifier` alternate data stream, `ZoneId=3`) from the source archive to the files it writes. Extracted files therefore appear to be local, trusted files, and malicious scripts or executables can run without triggering Windows security dialogs.
@@ -46,7 +46,7 @@ CWEs:
 - **Vendor:** Max Diesel
 - **Website:** https://x-diesel.com/
 - **Version tested:** affected: **3.5.7.1497** (stable) and **4.2.1.1705** (4.21 beta 21, build 1705); fixed: **4.2.1.1761** (4.21 beta 22, build 1761)
-- **Affected versions:** **<= 4.21 beta 21 (build 1705)**; the two versions above were tested, other versions were not
+- **Affected versions:** `< 4.21 build 1761` (VulnCheck); the two versions above were tested, other versions were not
 - **Fixed version:** **4.21 beta 22 (build 1761)**, released 2026-12-29
 
 ## Impact
@@ -66,7 +66,7 @@ When extracting an archive that carries a `Zone.Identifier` stream, write a `Zon
 
 ## Disclosure Timeline
 - **2026-12-17** – Finding verified (Unreal Commander 3.5.7.1497, Windows 11 x64) by Enis Aksu. Source archive carried `ZoneId=3`; the Unreal Commander-extracted file had no `Zone.Identifier`, while a Windows Explorer control extraction preserved it. Write-up prepared.
-- **2026-12-17** – **Vendor notified** by email to Max Diesel, requesting confirmation of the vulnerability. CVE pending; public disclosure planned for the first hours of January 2027.
+- **2026-12-17** – **Vendor notified** by email to Max Diesel, requesting confirmation of the vulnerability. CVE assignment was pending at the time; public disclosure planned for the first hours of January 2027.
 - **2026-12-17** – **Vendor confirmed.** Max Diesel replied: *"You are right, the `Zone.Identifier` is indeed not set to executable files when an archive downloaded from the internet is extracted. Thank you for reporting this problem, it will be fixed in the next update."* Vulnerability acknowledged; fix planned for the next release.
 - **2026-12-28** – Retested with 4.21 beta 21 (build 1705, x64): `bypass.bat` had no `Zone.Identifier`, so this version is affected too.
 - **2026-12-28** – **Vendor announced the fix** for version 4.21, build 1761, expected within the next couple of weeks.

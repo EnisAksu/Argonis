@@ -1,6 +1,6 @@
 # Files (files-community) Mark-of-the-Web (MoTW) Bypass Vulnerability
 
-> Reported privately as GitHub Security Advisory · CVE: pending · Vendor notified: **2026-12-17** (private advisory) · Published: **2027-01-01**
+> Reported privately as GitHub Security Advisory · CVE: [CVE-2026-163774](https://www.cve.org/CVERecord?id=CVE-2026-163774) · [GitHub advisory](https://github.com/EnisAksu/Argonis/security/advisories/GHSA-68h7-4448-rhg6) · Vendor notified: **2026-12-17** (private advisory) · Published: **2027-01-01**
 
 ## Vulnerability Overview
 A **Mark-of-the-Web (MoTW) Bypass Vulnerability** exists in **Files** (a popular open-source Windows file manager by the Files Community, `files-community/Files`; tested on version **4.4.0**, Windows 11 x64). When extracting an archive that was downloaded from the Internet, Files does not propagate the Mark-of-the-Web (`Zone.Identifier` alternate data stream, `ZoneId=3`) from the source archive to the files it writes. Extracted files therefore appear to be local, trusted files, and malicious scripts or executables can run without triggering Windows security dialogs.
@@ -53,7 +53,7 @@ CWEs:
 - **Vendor / Project:** Files Community — open source (MIT), `files-community/Files`
 - **Website:** https://files.community/ · https://github.com/files-community/Files
 - **Version tested:** **4.4.0** (installed via winget `FilesCommunity.Files`)
-- **Affected versions:** **<= 4.4.0** (earlier versions likely affected)
+- **Affected versions:** `<= 4.4` (VulnCheck)
 - **Fixed version:** no release yet. The vendor merged the fix on 2026-12-28 ([pull request #19490](https://github.com/files-community/Files/pull/19490), [commit 3558142](https://github.com/files-community/Files/commit/3558142eb022731628dbcce8ba31901dc1517a6e)); it will be part of the release after 4.4.0. According to the pull request, opening a file directly from inside an archive and dragging it to other apps are not covered.
 
 ## Impact
@@ -70,7 +70,7 @@ When extracting an archive that carries a `Zone.Identifier` stream, write a `Zon
 
 ## Disclosure Timeline
 - **2026-12-17** – Finding verified (Files 4.4.0, Windows 11 x64) by Enis Aksu. Source archive carried `ZoneId=3`; the Files-extracted file had no `Zone.Identifier`, while a Windows Explorer control extraction of the same archive preserved it. Write-up prepared.
-- **2026-12-17** – **Vendor notified:** reported to the maintainers via the GitHub private security advisory on `files-community/Files`. No GitHub CVE requested — CVE pending. Public disclosure planned for the first hours of January 2027.
+- **2026-12-17** – **Vendor notified:** reported to the maintainers via the GitHub private security advisory on `files-community/Files`. No GitHub CVE requested — CVE assignment was pending at the time. Public disclosure planned for the first hours of January 2027.
 - **2026-12-27** – **Vendor responded:** the maintainer explained that the notification had not come through and will work on a fix for the next update.
 - **2026-12-28** – **Vendor merged the fix** ([pull request #19490](https://github.com/files-community/Files/pull/19490)) and closed the advisory.
 - **2027-01-01** – Published in this repository.

@@ -1,6 +1,6 @@
 # Cram for macOS: Quarantine Attribute Not Propagated on Extraction
 
-> Reported privately as GitHub Security Advisory · CVE: pending · **Fixed in [2.0.0](https://github.com/lukr54/cram/releases/tag/v2.0.0)** (2026-11-27) · Found and fixed by the vendor · Published: **2027-01-01**
+> Reported privately as GitHub Security Advisory · CVE: [CVE-2026-163773](https://www.cve.org/CVERecord?id=CVE-2026-163773) · [GitHub advisory](https://github.com/EnisAksu/Argonis/security/advisories/GHSA-h92p-r3q5-fg22) · **Fixed in [2.0.0](https://github.com/lukr54/cram/releases/tag/v2.0.0)** (2026-11-27) · Found and fixed by the vendor · Published: **2027-01-01**
 
 ## Overview
 Cram for macOS before 2.0.0 does not pass the `com.apple.quarantine` attribute from a downloaded archive on to the files it extracts. macOS uses this attribute to decide whether Gatekeeper checks an app or script when it is first opened. Files extracted with an affected version are therefore not checked.
@@ -10,7 +10,7 @@ The vendor found and fixed this issue and described it in the 2.0.0 changelog. T
 ## Affected Products
 - **Vendor:** Nexal IT, open source
 - **Product:** Cram for macOS (Apple silicon), including the standalone `cram-extract`
-- **Affected versions:** **1.0.0 to 1.3.2**
+- **Affected versions:** `>= 1.0.0, < 2.0.0` (VulnCheck)
 - **Fixed version:** **2.0.0**, fix commit [`d2bbb6e`](https://github.com/lukr54/cram/commit/d2bbb6e34466b154bd50279b2e2c19e26a947fd6)
 
 ## Impact

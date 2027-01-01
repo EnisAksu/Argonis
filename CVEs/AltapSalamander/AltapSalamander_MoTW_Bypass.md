@@ -1,6 +1,6 @@
 # Altap Salamander Mark-of-the-Web (MoTW) Bypass Vulnerability
 
-> Reported privately as GitHub Security Advisory · CVE: pending · Vendor notified: **2026-12-17** (private advisory, OpenSalamander) · Published: **2027-01-01**
+> Reported privately as GitHub Security Advisory · CVE: [CVE-2026-163785](https://www.cve.org/CVERecord?id=CVE-2026-163785) · [GitHub advisory](https://github.com/EnisAksu/Argonis/security/advisories/GHSA-h5mj-vghx-hcvc) · Vendor notified: **2026-12-17** (private advisory, OpenSalamander) · Published: **2027-01-01**
 
 ## Vulnerability Overview
 A **Mark-of-the-Web (MoTW) Bypass Vulnerability** exists in **Altap Salamander** (a dual-pane Windows file manager with plugin-based archive handling, originally by Altap s.r.o. and now distributed freely / maintained as the Open Salamander project; tested on version **4.0 (x64)**, Windows 11 x64). When extracting an archive that was downloaded from the Internet, Altap Salamander does not propagate the Mark-of-the-Web (`Zone.Identifier` alternate data stream, `ZoneId=3`) from the source archive to the files it writes. Extracted files therefore appear to be local, trusted files, and malicious scripts or executables can run without triggering Windows security dialogs.
@@ -55,7 +55,7 @@ CWEs:
 - **Vendor:** Altap s.r.o. / Open Salamander project
 - **Website:** https://www.altap.cz/
 - **Version tested:** **4.0 (x64)** (current release)
-- **Affected versions:** **<= 4.0** (earlier versions likely affected)
+- **Affected versions:** `<= 4.0` (VulnCheck)
 - **Fixed version:** none known at the time of publication
 
 ## Impact
@@ -72,7 +72,7 @@ When unpacking an archive that carries a `Zone.Identifier` stream, write a `Zone
 
 ## Disclosure Timeline
 - **2026-12-17** – Finding verified (Altap Salamander 4.0 x64, Windows 11 x64) by Enis Aksu. Source archive carried `ZoneId=3`; the Salamander-unpacked file had no `Zone.Identifier`, while a Windows Explorer control extraction of the same archive preserved it. Write-up prepared.
-- **2026-12-17** – **Vendor notified** via private GitHub Security Advisory on the OpenSalamander/salamander repository, requesting confirmation of the vulnerability. CVE pending; public disclosure planned for the first hours of January 2027.
+- **2026-12-17** – **Vendor notified** via private GitHub Security Advisory on the OpenSalamander/salamander repository, requesting confirmation of the vulnerability. CVE assignment was pending at the time; public disclosure planned for the first hours of January 2027.
 - **2026-12-26** – Reminder posted on the private advisory.
 - **2026-12-27** – Second reminder, with the publication date and an offer to allow more time.
 - **2026-12-28** – Final notice posted. No reply received as of 2026-12-29.

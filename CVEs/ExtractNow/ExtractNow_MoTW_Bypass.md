@@ -1,6 +1,6 @@
 # ExtractNow Mark-of-the-Web (MoTW) Bypass Vulnerability
 
-> CVE: pending · Vendor notified: **2026-12-16** (Nathan Moinvaziri, by email) — author responded: software end-of-life, will not fix · Published: **2027-01-01**
+> CVE: [CVE-2026-163775](https://www.cve.org/CVERecord?id=CVE-2026-163775) · [GitHub advisory](https://github.com/EnisAksu/Argonis/security/advisories/GHSA-fw95-w58p-32xj) · Vendor notified: **2026-12-16** (Nathan Moinvaziri, by email) — author responded: software end-of-life, will not fix · Published: **2027-01-01**
 
 ## Vulnerability Overview
 A **Mark-of-the-Web (MoTW) Bypass Vulnerability** exists in **ExtractNow** (freeware batch-extraction utility by Nathan Moinvaziri; tested on version **4.8.3.0**, Windows 11 x64). When extracting an archive that was downloaded from the Internet, ExtractNow does not propagate the Mark-of-the-Web (`Zone.Identifier` alternate data stream, `ZoneId=3`) from the source archive to the files it writes. Extracted files therefore appear to be local, trusted files, and malicious scripts or executables can run without triggering Windows security dialogs.
@@ -51,7 +51,7 @@ CWEs:
 - **Vendor / Author:** Nathan Moinvaziri
 - **Website:** https://www.extractnow.com/
 - **Version tested:** **4.8.3.0** (installed via winget `NathanMoinvaziri.ExtractNow`)
-- **Affected versions:** **<= 4.8.3.0** (earlier versions likely affected)
+- **Affected versions:** `<= 4.8.3.0` (VulnCheck)
 - **Fixed version:** none — the author confirmed (2026-12-16) that ExtractNow is no longer supported (end-of-life); no fix will be issued
 
 ## Impact
@@ -69,7 +69,7 @@ When extracting an archive that carries a `Zone.Identifier` stream, write a `Zon
 ## Disclosure Timeline
 - **2026-12-16** – Finding verified (ExtractNow 4.8.3.0, Windows 11 x64) by Enis Aksu. A real downloaded archive carried `ZoneId=3`; the ExtractNow-extracted file had no `Zone.Identifier`.
 - **2026-12-16** – Vendor notified by email to the author, Nathan Moinvaziri (by email).
-- **2026-12-16** – **Vendor responded** (Nathan Moinvaziri): "This software is no longer supported. Please find an alternative." The author did not dispute the finding but declined to fix it, as ExtractNow is end-of-life. CVE pending; public disclosure (this write-up + GitHub Security Advisory) planned for the first hours of January 2027.
+- **2026-12-16** – **Vendor responded** (Nathan Moinvaziri): "This software is no longer supported. Please find an alternative." The author did not dispute the finding but declined to fix it, as ExtractNow is end-of-life. CVE assignment was pending at the time; public disclosure (this write-up + GitHub Security Advisory) planned for the first hours of January 2027.
 - **2027-01-01** – Published in this repository.
 
 ## References

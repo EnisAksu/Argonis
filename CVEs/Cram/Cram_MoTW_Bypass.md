@@ -1,6 +1,6 @@
 # Cram Mark-of-the-Web (MoTW) Bypass Vulnerability
 
-> Reported privately as GitHub Security Advisory · CVE: pending · **Fixed in [2.0.2](https://github.com/lukr54/cram/releases/tag/v2.0.2)** (2026-12-29) · Vendor notified: **2026-12-16** (private advisory) · Published: **2027-01-01**
+> Reported privately as GitHub Security Advisory · CVE: [CVE-2026-163772](https://www.cve.org/CVERecord?id=CVE-2026-163772) · [GitHub advisory](https://github.com/EnisAksu/Argonis/security/advisories/GHSA-xw5q-gh4r-r4mc) · **Fixed in [2.0.2](https://github.com/lukr54/cram/releases/tag/v2.0.2)** (2026-12-29) · Vendor notified: **2026-12-16** (private advisory) · Published: **2027-01-01**
 
 ## Vulnerability Overview
 A **Mark-of-the-Web (MoTW) Bypass Vulnerability** exists in **Cram** (a modern multi-format archiver by lukr54 / Nexal IT, distributed as `Nexalit.Cram`; verified on versions **2.0.1**, 2.0.0 and 1.3.2, Windows 11 x64). When extracting an archive that was downloaded from the Internet, Cram does not propagate the Mark-of-the-Web (`Zone.Identifier` alternate data stream, `ZoneId=3`) from the source archive to the files it writes. Extracted files therefore appear to be local, trusted files, and malicious scripts or executables can run without triggering Windows security dialogs.
@@ -56,7 +56,7 @@ CWEs:
 - **Vendor / Author:** lukr54 / Nexal IT (Ulysses Horkan EI) — open source; distributed as `Nexalit.Cram`
 - **Website:** https://github.com/lukr54/cram
 - **Version tested:** **2.0.1** and **2.0.0**, both from the project's GitHub releases, and **1.3.2** (winget `Nexalit.Cram`)
-- **Affected versions:** **1.0.0 to 2.0.1** (range confirmed by the vendor)
+- **Affected versions:** `>= 1.0.0, < 2.0.2` (VulnCheck) (range confirmed by the vendor)
 - **Fixed version:** **[2.0.2](https://github.com/lukr54/cram/releases/tag/v2.0.2)**, released 2026-12-29 ([commit fde940e](https://github.com/lukr54/cram/commit/fde940ef330973bdec99e4b3aa5aff717e885be7))
 
 ## Impact
@@ -77,7 +77,7 @@ When extracting an archive that carries a `Zone.Identifier` stream, write a `Zon
 ## Disclosure Timeline
 - **2026-12-16** – Finding verified on Cram **2.0.0** (current) and **1.3.2**, Windows 11 x64, by Enis Aksu. Source archive carried `ZoneId=3`; the Cram-extracted file had no `Zone.Identifier`, while a Windows Explorer control extraction of the same archive preserved it.
 - **2026-12-16** – Reported to the maintainer via GitHub **private security advisory** (reporter credited on publication). The project's SECURITY.md requests a 90-day coordinated-disclosure window.
-- **2026-12-27** – No response from the maintainer after 11 days: no acknowledgement, confirmation or information about a fix. The project's SECURITY.md promises an acknowledgement within 7 days. The maintainer was told on the advisory and by email that publication is planned for 2027-01-01, with the option to ask for more time. CVE to be assigned by **VulnCheck**.
+- **2026-12-27** – No response from the maintainer after 11 days: no acknowledgement, confirmation or information about a fix. The project's SECURITY.md promises an acknowledgement within 7 days. The maintainer was told on the advisory and by email that publication is planned for 2027-01-01, with the option to ask for more time. CVE assignment was pending at the time.
 - **2026-12-28** – **Retested on Cram 2.0.1** (Windows 11 x64), with the same method and a Windows Explorer control. The extracted file had no `Zone.Identifier`.
 - **2026-12-28** – **Vendor confirmed the vulnerability** and reproduced it on 2.0.1. Every release from 1.0.0 is affected. The fix is written and will ship as 2.0.2 by 15 January 2027.
 - **2026-12-29** – **Vendor released the fix** in [2.0.2](https://github.com/lukr54/cram/releases/tag/v2.0.2). Retested the same day: fixed.

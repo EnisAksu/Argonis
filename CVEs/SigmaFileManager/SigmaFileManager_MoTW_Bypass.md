@@ -1,6 +1,6 @@
 # Sigma File Manager Mark-of-the-Web (MoTW) Bypass Vulnerability
 
-> GitHub Security Advisory: [GHSA-w929-3rg3-m6g7](https://github.com/aleksey-hoffman/sigma-file-manager/security/advisories/GHSA-w929-3rg3-m6g7) (published by the vendor on 2026-12-29) · CVE: pending · **Fixed in [2.4.0](https://github.com/aleksey-hoffman/sigma-file-manager/releases/tag/v2.4.0)** (2026-12-29) · Vendor notified: **2026-12-17** · Published: **2027-01-01**
+> GitHub Security Advisory: [GHSA-w929-3rg3-m6g7](https://github.com/aleksey-hoffman/sigma-file-manager/security/advisories/GHSA-w929-3rg3-m6g7) (published by the vendor on 2026-12-29) · CVE: [CVE-2026-163789](https://www.cve.org/CVERecord?id=CVE-2026-163789) · **Fixed in [2.4.0](https://github.com/aleksey-hoffman/sigma-file-manager/releases/tag/v2.4.0)** (2026-12-29) · Vendor notified: **2026-12-17** · Published: **2027-01-01**
 
 ## Vulnerability Overview
 A **Mark-of-the-Web (MoTW) Bypass Vulnerability** exists in **Sigma File Manager** (a free, open-source file manager by Aleksey Hoffman; tested on version **2.3.0**, Windows 11 x64). When extracting an archive that was downloaded from the Internet, Sigma File Manager does not propagate the Mark-of-the-Web (`Zone.Identifier` alternate data stream, `ZoneId=3`) from the source archive to the files it writes. Extracted files therefore appear to be local, trusted files, and malicious scripts or executables can run without triggering Windows security dialogs.
@@ -44,7 +44,7 @@ CWEs:
 - **Vendor:** Aleksey Hoffman (open source)
 - **Website:** https://github.com/aleksey-hoffman/sigma-file-manager
 - **Version tested:** **2.3.0**
-- **Affected versions:** **2.0.0-beta.3 to 2.3.0** (range from the vendor)
+- **Affected versions:** `>= 2.0.0-beta.3, < 2.4.0` (VulnCheck) (range from the vendor)
 - **Fixed version:** **[2.4.0](https://github.com/aleksey-hoffman/sigma-file-manager/releases/tag/v2.4.0)**, released 2026-12-29 ([pull request #756](https://github.com/aleksey-hoffman/sigma-file-manager/pull/756), [commit 81f262b](https://github.com/aleksey-hoffman/sigma-file-manager/commit/81f262b85431a3ae2e12227ebef11fb503e9d11f))
 
 ## Impact
@@ -64,7 +64,7 @@ When extracting an archive that carries a `Zone.Identifier` stream, write a `Zon
 
 ## Disclosure Timeline
 - **2026-12-17** – Finding verified (Sigma File Manager 2.3.0, Windows 11 x64) by Enis Aksu. Source archive carried `ZoneId=3`; the extracted file had no `Zone.Identifier`, while a Windows Explorer control extraction preserved it. Write-up prepared.
-- **2026-12-17** – **Vendor notified** via private GitHub Security Advisory [GHSA-w929-3rg3-m6g7](https://github.com/aleksey-hoffman/sigma-file-manager/security/advisories/GHSA-w929-3rg3-m6g7) on the aleksey-hoffman/sigma-file-manager repository, requesting confirmation of the vulnerability. CVE pending; public disclosure planned for the first hours of January 2027.
+- **2026-12-17** – **Vendor notified** via private GitHub Security Advisory [GHSA-w929-3rg3-m6g7](https://github.com/aleksey-hoffman/sigma-file-manager/security/advisories/GHSA-w929-3rg3-m6g7) on the aleksey-hoffman/sigma-file-manager repository, requesting confirmation of the vulnerability. CVE assignment was pending at the time; public disclosure planned for the first hours of January 2027.
 - **2026-12-26** – **Vendor confirmed.** Maintainer aleksey-hoffman: *"Yes, this is valid. I checked the ZIP extraction code in 2.3.0 and on main. Both extraction options create new files without carrying over the archive's Zone.Identifier on Windows."* He will preserve the mark for both extraction options and add a regression test, and asked for the CVE ID once VulnCheck assigns it.
 - **2026-12-26** – **Vendor merged the fix** into the main branch ([pull request #756](https://github.com/aleksey-hoffman/sigma-file-manager/pull/756)).
 - **2026-12-29** – **Vendor released the fix** in [2.4.0](https://github.com/aleksey-hoffman/sigma-file-manager/releases/tag/v2.4.0) and published the advisory.

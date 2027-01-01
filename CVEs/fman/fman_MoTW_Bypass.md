@@ -1,6 +1,6 @@
 # fman Mark-of-the-Web (MoTW) Bypass Vulnerability
 
-> Reported privately as GitHub Security Advisory · CVE: pending · Vendor notified: **2026-12-17** (private advisory, mherrmann/fman) · Published: **2027-01-01**
+> Reported privately as GitHub Security Advisory · CVE: [CVE-2026-163787](https://www.cve.org/CVERecord?id=CVE-2026-163787) · [GitHub advisory](https://github.com/EnisAksu/Argonis/security/advisories/GHSA-63qf-mj5g-3r4c) · Vendor notified: **2026-12-17** (private advisory, mherrmann/fman) · Published: **2027-01-01**
 
 ## Vulnerability Overview
 A **Mark-of-the-Web (MoTW) Bypass Vulnerability** exists in **fman** (a commercial cross-platform dual-pane file manager by Michael Herrmann; tested on versions **1.7.3** and **1.7.5**, Windows 11 x64). When extracting an archive that was downloaded from the Internet, fman does not propagate the Mark-of-the-Web (`Zone.Identifier` alternate data stream, `ZoneId=3`) from the source archive to the files it writes. Extracted files therefore appear to be local, trusted files, and malicious scripts or executables can run without triggering Windows security dialogs.
@@ -44,7 +44,7 @@ CWEs:
 - **Vendor:** Michael Herrmann
 - **Website:** https://fman.io/
 - **Version tested:** **1.7.5** (newest Windows release) and **1.7.3** (winget)
-- **Affected versions:** **<= 1.7.5** (earlier versions likely affected)
+- **Affected versions:** `<= 1.7.5` (VulnCheck)
 - **Fixed version:** none. The vendor does not plan to publish a fix, at least for now.
 
 ## Impact
@@ -61,7 +61,7 @@ When extracting an archive that carries a `Zone.Identifier` stream, write a `Zon
 
 ## Disclosure Timeline
 - **2026-12-17** – Finding verified (fman 1.7.3, Windows 11 x64) by Enis Aksu. Source archive carried `ZoneId=3`; the fman-extracted file had no `Zone.Identifier`, while a Windows Explorer control extraction preserved it. Write-up prepared.
-- **2026-12-17** – **Vendor notified** via private GitHub Security Advisory on the mherrmann/fman repository, requesting confirmation of the vulnerability. CVE pending; public disclosure planned for the first hours of January 2027.
+- **2026-12-17** – **Vendor notified** via private GitHub Security Advisory on the mherrmann/fman repository, requesting confirmation of the vulnerability. CVE assignment was pending at the time; public disclosure planned for the first hours of January 2027.
 - **2026-12-28** – **Retested on fman 1.7.5** (Windows 11 x64), with the same method and a Windows Explorer control. The extracted file had no `Zone.Identifier`.
 - **2026-12-28** – **Vendor responded:** confirmed receipt of the report and does not plan to publish a fix, at least for now.
 - **2027-01-01** – Published in this repository.

@@ -1,6 +1,6 @@
 # Double Commander Mark-of-the-Web (MoTW) Bypass Vulnerability
 
-> Vendor notified: **2026-12-16** (private GitHub security advisory, doublecmd/doublecmd) · Vendor **accepted the report 2026-12-17** (maintainer disputes it is a vulnerability — see timeline) · **Fixed in [1.2.13](https://github.com/doublecmd/doublecmd/releases/tag/v1.2.13)** (2026-12-26) · CVE: pending · Published: **2027-01-01**
+> Vendor notified: **2026-12-16** (private GitHub security advisory, doublecmd/doublecmd) · Vendor **accepted the report 2026-12-17** (maintainer disputes it is a vulnerability — see timeline) · **Fixed in [1.2.13](https://github.com/doublecmd/doublecmd/releases/tag/v1.2.13)** (2026-12-26) · CVE: [CVE-2026-163784](https://www.cve.org/CVERecord?id=CVE-2026-163784) · [GitHub advisory](https://github.com/EnisAksu/Argonis/security/advisories/GHSA-4425-8pf5-67mq) · Published: **2027-01-01**
 
 ## Vulnerability Overview
 A **Mark-of-the-Web (MoTW) Bypass Vulnerability** exists in **Double Commander** (a free, open-source orthodox file manager; tested on version **1.2.12**, Windows 11 x64). When unpacking an archive that was downloaded from the Internet, Double Commander does not propagate the Mark-of-the-Web (`Zone.Identifier` alternate data stream, `ZoneId=3`) from the source archive to the files it writes. Extracted files therefore appear to be local, trusted files, and malicious scripts or executables can run without triggering Windows security dialogs.
@@ -51,7 +51,7 @@ CWEs:
 - **Vendor / Author:** Alexander Koblov and the Double Commander team — open source (GPL)
 - **Website:** https://doublecmd.sourceforge.io/ · https://github.com/doublecmd/doublecmd
 - **Version tested:** **1.2.12** (installed via winget `alexx2000.DoubleCommander`)
-- **Affected versions:** **<= 1.2.12** (earlier versions likely affected)
+- **Affected versions:** `< 1.2.13` (VulnCheck)
 - **Fixed version:** **[1.2.13](https://github.com/doublecmd/doublecmd/releases/tag/v1.2.13)** (released 2026-12-26), per the maintainer; fix commit [`afa43cdb3f`](https://github.com/doublecmd/doublecmd/commit/afa43cdb3f512038502c6c7a4fa48dc4276da5bb). Confirmed by the reporter on 2026-12-28 with a ZIP archive.
 
 ## Impact
@@ -68,7 +68,7 @@ When unpacking an archive that carries a `Zone.Identifier` stream, write a `Zone
 
 ## Disclosure Timeline
 - **2026-12-16** – Finding verified (Double Commander 1.2.12, Windows 11 x64) by Enis Aksu. Source archive carried `ZoneId=3`; the Double Commander–unpacked file had no `Zone.Identifier`, while Total Commander, FreeCommander and Windows Explorer control extractions of the same archive all preserved it. Write-up prepared.
-- **2026-12-16** – **Vendor notified:** reported privately to the maintainer via the GitHub "Report a vulnerability" security advisory on `doublecmd/doublecmd`. Reporter credited (EnisAksu). No GitHub CVE requested — CVE pending. Public disclosure (write-up + published advisory) planned for the first hours of January 2027.
+- **2026-12-16** – **Vendor notified:** reported privately to the maintainer via the GitHub "Report a vulnerability" security advisory on `doublecmd/doublecmd`. Reporter credited (EnisAksu). No GitHub CVE requested — CVE assignment was pending at the time. Public disclosure (write-up + published advisory) planned for the first hours of January 2027.
 - **2026-12-17** – **Vendor accepted the report** (maintainer alexx2000 clicked "accept this report"), while stating a personal view that he **does not consider MotW non-propagation a bug or vulnerability** ("If I've unpacked a file, it means I want to open it and I understand the risk"). The reporter responded that the issue matters in practice: a phishing-delivered archive that already carries MotW has that protection **removed** by Double Commander on unpack, disrupting SmartScreen / Office Protected View for downstream users. **Net status:** vendor confirmed the behavior exists and accepted the advisory, but regards it as by-design (a *disputed* stance, consistent with the NVD-disputed MotW-on-extraction class, e.g. PeaZip/WinZip). No fix committed.
 - **2026-12-26** – **Vendor fixed the issue in 1.2.13:** the maintainer commented on the advisory, "Setting Zone.Identifier on extract added to DC 1.2.13." Version 1.2.13 was released the same day. Fix commit "ADD: Preserve zone/quarantine attribute when extracting from an archive": [`5fdd7d62ff`](https://github.com/doublecmd/doublecmd/commit/5fdd7d62ff66523617db19b27e1fbf458159d0da) on `master` (2026-12-22), backported as [`afa43cdb3f`](https://github.com/doublecmd/doublecmd/commit/afa43cdb3f512038502c6c7a4fa48dc4276da5bb) (2026-12-23) and included in 1.2.13. It copies the archive's `Zone.Identifier` to the extracted files, controlled by a new `Quarantine` extract setting that is on by default on Windows. The advisory remained unpublished as of this date.
 - **2026-12-28** – **Retested on Double Commander 1.2.13** (Windows 11 x64), with the same method and a Windows Explorer control. The fix works: the file extracted from the ZIP archive carried `ZoneId=3`.

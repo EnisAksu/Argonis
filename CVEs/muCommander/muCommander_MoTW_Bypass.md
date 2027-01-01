@@ -1,6 +1,6 @@
 # muCommander Mark-of-the-Web (MoTW) Bypass Vulnerability
 
-> Reported privately as GitHub Security Advisory (since 2026-12-29) · First reported in public issue [#1546](https://github.com/mucommander/mucommander/issues/1546) · CVE: pending · Vendor notified: **2026-12-17** · Published: **2027-01-01**
+> Reported privately as GitHub Security Advisory (since 2026-12-29) · First reported in public issue [#1546](https://github.com/mucommander/mucommander/issues/1546) · CVE: [CVE-2026-163781](https://www.cve.org/CVERecord?id=CVE-2026-163781) · [GitHub advisory](https://github.com/EnisAksu/Argonis/security/advisories/GHSA-qqrj-5gg5-cpqr) · Vendor notified: **2026-12-17** · Published: **2027-01-01**
 
 > **Note:** This finding was first reported in a public GitHub issue, because the project had no private reporting channel at that time. The project enabled private vulnerability reporting on 2026-12-29, and the report was moved there the same day.
 
@@ -46,7 +46,7 @@ CWEs:
 - **Vendor:** muCommander project (open source)
 - **Website:** https://www.mucommander.com/
 - **Version tested:** **1.6.2** (current release)
-- **Affected versions:** **1.6.2** (earlier versions unverified)
+- **Affected versions:** `<= 1.6.2-1` (VulnCheck). Independently tested on 1.6.2.
 - **Fixed version:** none known at the time of publication
 
 ## Impact

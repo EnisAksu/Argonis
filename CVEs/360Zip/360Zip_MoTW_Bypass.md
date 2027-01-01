@@ -1,6 +1,6 @@
 # 360 Zip Mark-of-the-Web (MoTW) Bypass Vulnerability
 
-> CVE: pending · Vendor notified: **2026-12-16** — 360SRC · Published: **2027-01-01**
+> CVE: [CVE-2026-163777](https://www.cve.org/CVERecord?id=CVE-2026-163777) · [GitHub advisory](https://github.com/EnisAksu/Argonis/security/advisories/GHSA-ffmv-v5hp-hqrj) · Vendor notified: **2026-12-16** — 360SRC · Published: **2027-01-01**
 
 ## Vulnerability Overview
 A **Mark-of-the-Web (MoTW) Bypass Vulnerability** exists in **360 Zip** (360 压缩; freeware archive utility from Qihoo 360; tested on version **1.0.0.1041**, Windows 11 x64). When extracting an archive that was downloaded from the Internet, 360 Zip does not propagate the Mark-of-the-Web (`Zone.Identifier` alternate data stream, `ZoneId=3`) from the source archive to the files it writes. Extracted files therefore appear to be local, trusted files, and malicious scripts or executables can run without triggering Windows security dialogs.
@@ -51,7 +51,7 @@ CWEs:
 - **Vendor:** Qihoo 360 (360 Security Technology Inc.)
 - **Website:** https://www.360totalsecurity.com/ (360 Zip is bundled/distributed by 360)
 - **Version tested:** **1.0.0.1041** (installed via winget `360.360Zip`)
-- **Affected versions:** **<= 1.0.0.1041** (earlier versions likely affected)
+- **Affected versions:** `<= 1.0.0.1041` (VulnCheck)
 - **Fixed version:** none known at the time of publication
 
 ## Impact

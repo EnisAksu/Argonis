@@ -1,6 +1,6 @@
 # TUGZip Mark-of-the-Web (MoTW) Bypass Vulnerability
 
-> CVE: pending · Vendor notified: **2026-12-16** (by email) · Published: **2027-01-01**
+> CVE: [CVE-2026-163776](https://www.cve.org/CVERecord?id=CVE-2026-163776) · [GitHub advisory](https://github.com/EnisAksu/Argonis/security/advisories/GHSA-qwgp-27wf-8m8v) · Vendor notified: **2026-12-16** (by email) · Published: **2027-01-01**
 
 ## Vulnerability Overview
 A **Mark-of-the-Web (MoTW) Bypass Vulnerability** exists in **TUGZip** (freeware archive utility; tested on version **3.5.0.0**, Windows 11 x64). When extracting an archive that was downloaded from the Internet, TUGZip does not propagate the Mark-of-the-Web (`Zone.Identifier` alternate data stream, `ZoneId=3`) from the source archive to the files it writes. Extracted files therefore appear to be local, trusted files, and malicious scripts or executables can run without triggering Windows security dialogs.
@@ -58,7 +58,7 @@ CWEs:
 - **Vendor / Author:** Christian Kindahl (Copyright © 2002–2008)
 - **Website:** http://www.tugzip.com (project site defunct at time of writing)
 - **Version tested:** **3.5.0.0** (`TUGZip.exe`, FileVersion/ProductVersion 3.5.0.0; latest public release, 2008)
-- **Affected versions:** **<= 3.5.0.0** (all current releases)
+- **Affected versions:** `<= 3.5.0.0` (VulnCheck) (all current releases)
 - **Fixed version:** none — the project has been unmaintained since 2008
 
 ## Impact
@@ -75,7 +75,7 @@ When extracting an archive that carries a `Zone.Identifier` stream, write a `Zon
 
 ## Disclosure Timeline
 - **2026-12-16** – Finding verified (TUGZip 3.5.0.0, Windows 11 x64) by Enis Aksu. Source archive carried `ZoneId=3`; TUGZip-extracted file had no `Zone.Identifier`, while a Windows Explorer control extraction of the same archive preserved it.
-- **2026-12-16** – **Vendor notified:** reported to the author, Christian Kindahl, by email (by email), requesting confirmation of the vulnerability. The project has been unmaintained since 2008, so a fix is not expected. CVE pending; public disclosure (this write-up + GitHub Security Advisory) planned for the first hours of January 2027.
+- **2026-12-16** – **Vendor notified:** reported to the author, Christian Kindahl, by email (by email), requesting confirmation of the vulnerability. The project has been unmaintained since 2008, so a fix is not expected. CVE assignment was pending at the time; public disclosure (this write-up + GitHub Security Advisory) planned for the first hours of January 2027.
 - **2026-12-27** – Reminder sent by email, with the publication date and an offer to allow more time. No reply received so far.
 - **2027-01-01** – Published in this repository.
 

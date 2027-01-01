@@ -1,6 +1,6 @@
 # Multi Commander Mark-of-the-Web (MoTW) Bypass Vulnerability
 
-> CVE: pending · Vendor notified: **2026-12-17** (Mathias Svensson) · Published: **2027-01-01**
+> CVE: [CVE-2026-163780](https://www.cve.org/CVERecord?id=CVE-2026-163780) · [GitHub advisory](https://github.com/EnisAksu/Argonis/security/advisories/GHSA-5c7m-2572-c2rm) · Vendor notified: **2026-12-17** (Mathias Svensson) · Published: **2027-01-01**
 
 ## Vulnerability Overview
 A **Mark-of-the-Web (MoTW) Bypass Vulnerability** exists in **Multi Commander** (a free dual-pane file manager with built-in archive handling, by Mathias Svensson; tested on version **16.6.0.3245**, Windows 11 x64). When extracting an archive that was downloaded from the Internet, Multi Commander does not propagate the Mark-of-the-Web (`Zone.Identifier` alternate data stream, `ZoneId=3`) from the source archive to the files it writes. Extracted files therefore appear to be local, trusted files, and malicious scripts or executables can run without triggering Windows security dialogs.
@@ -55,7 +55,7 @@ CWEs:
 - **Vendor:** Mathias Svensson
 - **Website:** https://multicommander.com/
 - **Version tested:** **16.6.0.3245** (current release)
-- **Affected versions:** **<= 16.6.0** (earlier versions likely affected)
+- **Affected versions:** `<= 16.6.0.3245` (VulnCheck)
 - **Fixed version:** none known at the time of publication
 
 ## Impact
@@ -72,7 +72,7 @@ When extracting an archive that carries a `Zone.Identifier` stream, write a `Zon
 
 ## Disclosure Timeline
 - **2026-12-17** – Finding verified (Multi Commander 16.6.0.3245, Windows 11 x64) by Enis Aksu. Source archive carried `ZoneId=3`; the Multi Commander-extracted file had no `Zone.Identifier`, while a Windows Explorer control extraction of the same archive preserved it. Write-up prepared.
-- **2026-12-17** – **Vendor notified** by email to Mathias Svensson, requesting confirmation of the vulnerability. CVE pending; public disclosure planned for the first hours of January 2027.
+- **2026-12-17** – **Vendor notified** by email to Mathias Svensson, requesting confirmation of the vulnerability. CVE assignment was pending at the time; public disclosure planned for the first hours of January 2027.
 - **2026-12-27** – Reminder sent by email, with the publication date and an offer to allow more time.
 - **2026-12-28** – Contacted again through the issue form on the vendor's website. No reply received so far.
 - **2027-01-01** – Published in this repository.

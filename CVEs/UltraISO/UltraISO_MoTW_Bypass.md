@@ -1,6 +1,6 @@
 # UltraISO Mark-of-the-Web (MoTW) Bypass Vulnerability
 
-> CVE: pending · Vendor notified: **2026-12-17** (EZB Systems, Inc.) · Published: **2027-01-01**
+> CVE: [CVE-2026-163783](https://www.cve.org/CVERecord?id=CVE-2026-163783) · [GitHub advisory](https://github.com/EnisAksu/Argonis/security/advisories/GHSA-56cx-vw4q-x48v) · Vendor notified: **2026-12-17** (EZB Systems, Inc.) · Published: **2027-01-01**
 
 ## Vulnerability Overview
 A **Mark-of-the-Web (MoTW) Bypass Vulnerability** exists in **UltraISO** (a commercial disk-image utility by EZB Systems, Inc.; tested on version **9.76**, Windows 11 x64). When extracting files from a disk image that was downloaded from the Internet, UltraISO does not propagate the Mark-of-the-Web (`Zone.Identifier` alternate data stream, `ZoneId=3`) from the source image to the files it writes. Extracted files therefore appear to be local, trusted files, and malicious scripts or executables can run without triggering Windows security dialogs.
@@ -55,7 +55,7 @@ CWEs:
 - **Vendor:** EZB Systems, Inc.
 - **Website:** https://www.ezbsystems.com/ultraiso/
 - **Version tested:** **9.76** (current release)
-- **Affected versions:** **<= 9.76** (earlier versions likely affected)
+- **Affected versions:** `<= 9.76` (VulnCheck)
 - **Fixed version:** none known at the time of publication
 
 ## Impact
@@ -72,7 +72,7 @@ When extracting files from a disk image that carries a `Zone.Identifier` stream,
 
 ## Disclosure Timeline
 - **2026-12-17** – Finding verified (UltraISO 9.76, Windows 11 x64) by Enis Aksu. Source image `poc.iso` carried `ZoneId=3`; the UltraISO-extracted file had no `Zone.Identifier`, while a Windows Explorer control preserved it. Write-up prepared.
-- **2026-12-17** – **Vendor notified** by email to EZB Systems, Inc., requesting confirmation of the vulnerability. CVE pending; public disclosure planned for the first hours of January 2027.
+- **2026-12-17** – **Vendor notified** by email to EZB Systems, Inc., requesting confirmation of the vulnerability. CVE assignment was pending at the time; public disclosure planned for the first hours of January 2027.
 - **2026-12-27** – Reminder sent by email, with the publication date and an offer to allow more time.
 - **2026-12-28** – Contacted again through further email addresses of the vendor. No reply received so far.
 - **2027-01-01** – Published in this repository.

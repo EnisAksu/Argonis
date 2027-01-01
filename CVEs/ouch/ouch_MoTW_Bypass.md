@@ -1,6 +1,6 @@
 # ouch Mark-of-the-Web (MoTW) Bypass Vulnerability
 
-> Vendor notified: **2026-12-16** (private GitHub security advisory, ouch-org/ouch) · CVE: pending · Published: **2027-01-01**
+> Vendor notified: **2026-12-16** (private GitHub security advisory, ouch-org/ouch) · CVE: [CVE-2026-163779](https://www.cve.org/CVERecord?id=CVE-2026-163779) · [GitHub advisory](https://github.com/EnisAksu/Argonis/security/advisories/GHSA-h82h-9cw9-xv42) · Published: **2027-01-01**
 
 ## Vulnerability Overview
 A **Mark-of-the-Web (MoTW) Bypass Vulnerability** exists in **ouch** (a popular cross-platform command-line archiver/compressor, `ouch-org/ouch`; tested on version **0.8.3**, Windows 11 x64). When extracting an archive that was downloaded from the Internet, ouch does not propagate the Mark-of-the-Web (`Zone.Identifier` alternate data stream, `ZoneId=3`) from the source archive to the files it writes. Extracted files therefore appear to be local, trusted files, and malicious scripts or executables can run without triggering Windows security dialogs.
@@ -54,7 +54,7 @@ CWEs:
 - **Vendor / Project:** ouch-org (open source, Rust)
 - **Website:** https://github.com/ouch-org/ouch
 - **Version tested:** **0.8.3** (current release, from the project's GitHub releases)
-- **Affected versions:** **<= 0.8.3** (earlier versions likely affected)
+- **Affected versions:** `<= 0.8.3` (VulnCheck)
 - **Fixed version:** none known at the time of publication
 
 ## Impact
@@ -71,7 +71,7 @@ When extracting an archive that carries a `Zone.Identifier` stream, write a `Zon
 
 ## Disclosure Timeline
 - **2026-12-16** – Finding verified (ouch 0.8.3, Windows 11 x64) by Enis Aksu. Source archive carried `ZoneId=3`; the ouch-extracted file had no `Zone.Identifier`, while a Windows Explorer control extraction of the same archive preserved it. Write-up prepared.
-- **2026-12-16** – **Vendor notified:** reported privately to the maintainer via the GitHub "Report a vulnerability" security advisory on `ouch-org/ouch`. No GitHub CVE requested — CVE pending. Public disclosure (write-up + published advisory) planned for the first hours of January 2027.
+- **2026-12-16** – **Vendor notified:** reported privately to the maintainer via the GitHub "Report a vulnerability" security advisory on `ouch-org/ouch`. No GitHub CVE requested — CVE assignment was pending at the time. Public disclosure (write-up + published advisory) planned for the first hours of January 2027.
 - **2026-12-26** – Reminder posted on the private advisory.
 - **2026-12-27** – Second reminder, with the publication date and an offer to allow more time.
 - **2026-12-28** – Final notice posted. No reply received as of 2026-12-29.
