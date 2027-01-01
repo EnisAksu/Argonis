@@ -50,8 +50,8 @@ CVE counts and rankings are also tracked on the [Cybereinforce CVE Hall of Fame]
 |---|---|---|
 | PowerArchiver | Found and first disclosed by Enis Aksu ([GHSA-47hw-rv92-hv2q](https://github.com/EnisAksu/Argonis/security/advisories/GHSA-47hw-rv92-hv2q)), but **CVE-2025-50329** was published by MITRE crediting a third party, with no credit or GitHub link to Enis — **awaiting credit correction** before it can be claimed | [write-up](PowerArchiver/PowerArchiever%20Mark-of-the-Web%20Bypass%20Vulnerability.md) |
 | Express ZIP | Independently found and disclosed by Enis Aksu ([GHSA-g89p-v636-q8r5](https://github.com/EnisAksu/Argonis/security/advisories/GHSA-g89p-v636-q8r5)), but **[CVE-2025-44089](https://nvd.nist.gov/vuln/detail/CVE-2025-44089)** is credited to another reporter, not Enis — **awaiting credit correction** before it can be claimed | [write-up](Express%20ZIP/Express_ZIP_MoTW_Bypass.md) |
-| WinRAR (WIM extraction) | CVE requested | [write-up](Winrar/CVE-WinRAR-MoTW-WIM.md) |
-| WinRAR (TAR extraction) | CVE requested | [write-up](Winrar/CVE-WinRAR-MoTW-TAR.md) |
+| WinRAR (WIM extraction) | CVE requested | [write-up](Winrar/CVE-WinRAR-MoTW-WIM_bypass.md) |
+| WinRAR (TAR extraction) | CVE requested | [write-up](Winrar/CVE-WinRAR-MoTW-TAR_bypass.md) |
 | Telegram Desktop | CVE requested | [write-up](Telegram/Telegram%20Mark-of-the-Web%20Bypass%20Vulnerability.md) |
 | Telegram (RCE) | CVE requested | [write-up](Telegram/Telegram%20RCE%20Vulnerability.md) |
 | CAM UnZip 2025 | CVE requested | [write-up](Cam%20Unzip/CAM_UnZip_MoTW_Bypass.md) |
